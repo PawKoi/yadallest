@@ -7,6 +7,8 @@ import { pickColor, hexToRgba } from "./palette.js";
 // the base sky tone, so the painting is always mid-motion, never
 // starting over from blank.
 
+// Pawan Koirala - MIT is given to everybody
+
 export class PaintEngine {
   constructor(canvas) {
     this.canvas = canvas;
