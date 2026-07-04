@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Starcatcher · yadallest</title>
+<meta name="description" content="A small night-sky catching game built on the same palette and paint trails as the yadallest canvas.">
+<meta name="theme-color" content="#0d1a30">
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/play.css">
+</head>
+<body>
+
+<div class="game-shell">
+  <canvas id="game-canvas" aria-label="Starcatcher game canvas"></canvas>
+
+  <nav class="site-nav site-nav--on-canvas" data-open="false" aria-label="Primary">
+    <a class="site-nav__mark" href="/">
+      yadallest <small>Studio</small>
+    </a>
+    <button class="site-nav__toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="site-nav__links">
+      <li><a href="/">Canvas</a></li>
+      <li><a href="effects.html">Atelier Notes</a></li>
+      <li><a href="play.html" aria-current="page">Starcatcher</a></li>
+    </ul>
+  </nav>
+
+  <button class="pause-btn" id="pause-toggle" aria-label="Pause game" aria-pressed="false">
+    <svg id="pause-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="2" y="1" width="3.4" height="12" rx="1" fill="currentColor"/>
+      <rect x="8.6" y="1" width="3.4" height="12" rx="1" fill="currentColor"/>
+    </svg>
+  </button>
+
+  <div class="hud" aria-hidden="true">
+    <div class="hud__group">
+      <div class="hud__stat">
+        <span class="hud__stat-label">Score</span>
+        <span class="hud__stat-value" id="hud-score">0</span>
+      </div>
+      <div class="hud__stat">
+        <span class="hud__stat-label">Best</span>
+        <span class="hud__stat-value" id="hud-best">0</span>
+      </div>
+      <div class="hud__combo" id="hud-combo" data-visible="false">×1 combo</div>
+    </div>
+    <div class="hud__stat" style="align-items:flex-end">
+      <span class="hud__stat-label">Lives</span>
+      <div class="hud__lives" id="hud-lives">
+        <span class="hud__life"></span>
+        <span class="hud__life"></span>
+        <span class="hud__life"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Start overlay -->
+  <div class="overlay" id="overlay-start">
+    <div class="overlay__card">
+      <p class="overlay__eyebrow">A small night sky, and a brush</p>
+      <h1 class="overlay__title">Star<em>catcher</em></h1>
+      <p class="overlay__body">
+        Chrome-yellow motes fall from the top of the sky — sweep your
+        brush beneath them to catch each one before it passes. Cobalt
+        storm-drops cost you a life on contact, and every so often a
+        vermilion comet is worth chasing across the whole canvas.
+      </p>
+      <div class="overlay__actions">
+        <button class="btn btn--solid" id="btn-start">Start painting</button>
+      </div>
+      <p class="overlay__hint">
+        Move with your cursor or finger · <kbd>←</kbd><kbd>→</kbd> also work · <kbd>Space</kbd> pauses
+      </p>
+    </div>
+  </div>
+
+  <!-- Pause overlay -->
+  <div class="overlay" id="overlay-pause" hidden>
+    <div class="overlay__card">
+      <p class="overlay__eyebrow">Paused</p>
+      <h1 class="overlay__title">Catch your <em>breath</em></h1>
+      <p class="overlay__body">The sky is holding still until you're ready.</p>
+      <div class="overlay__actions">
+        <button class="btn btn--solid" id="btn-resume">Resume</button>
+        <button class="btn" id="btn-quit-pause">Back to canvas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game over overlay -->
+  <div class="overlay" id="overlay-over" hidden>
+    <div class="overlay__card">
+      <p class="overlay__eyebrow">The sky quiets down</p>
+      <h1 class="overlay__title">Storm <em>caught you</em></h1>
+      <div class="overlay__stats">
+        <div>
+          <span class="label">Score</span>
+          <span class="value" id="over-score">0</span>
+        </div>
+        <div>
+          <span class="label">Best</span>
+          <span class="value" id="over-best">0</span>
+        </div>
+        <div>
+          <span class="label">Motes caught</span>
+          <span class="value" id="over-motes">0</span>
+        </div>
+      </div>
+      <div class="overlay__actions">
+        <button class="btn btn--solid" id="btn-retry">Paint again</button>
+        <a class="btn" href="/">Back to canvas</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/nav.js"></script>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
