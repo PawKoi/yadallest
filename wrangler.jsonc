@@ -1,0 +1,12 @@
+{
+  "name": "yadallest",
+  "compatibility_date": "2026-07-04",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "assets": {
+    "directory": "."
+  },
+  "routes": [
+    { "pattern": "yadallest.com", "custom_domain": true }
+  ]
+}
