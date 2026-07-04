@@ -1,0 +1,93 @@
+:root {
+  --bg: #060607;
+  --bg-2: #0b0c0e;
+  --ink: #ededea;
+  --ink-muted: #6b6b66;
+  --accent: #ffb300;
+  --accent-dim: rgba(255, 179, 0, 0.28);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+body {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--ink);
+}
+
+#field {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.mark {
+  font-family: "Fraunces", serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(2.4rem, 8vw, 6.5rem);
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  text-shadow: 0 0 40px var(--accent-dim);
+  user-select: none;
+}
+
+.readout {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  line-height: 1.8;
+  pointer-events: none;
+}
+
+.readout-row {
+  display: flex;
+  gap: 10px;
+}
+
+.readout .label {
+  color: var(--accent);
+  width: 34px;
+}
+
+#state {
+  color: var(--ink-muted);
+  transition: color 0.4s ease;
+}
+
+#state.active {
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .readout {
+    bottom: 20px;
+    left: 20px;
+    font-size: 10px;
+  }
+}
