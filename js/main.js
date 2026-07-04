@@ -11,7 +11,7 @@ let idleTimeout;
 function loop(now) {
   const dt = Math.min(now - last, 48);
   last = now;
-  engine.step(dt);
+  engine.step(reduceMotion ? dt * 0.25 : dt);
   requestAnimationFrame(loop);
 }
 
@@ -35,9 +35,4 @@ window.addEventListener(
 );
 window.addEventListener("touchend", () => engine.setPointer(-9999, -9999, false));
 
-if (reduceMotion) {
-  // paint a single settled frame and stop, no continuous motion
-  for (let i = 0; i < 120; i++) engine.step(16);
-} else {
-  requestAnimationFrame(loop);
-}
+requestAnimationFrame(loop);
