@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>yadallest</title>
-<meta name="description" content="yadallest.com">
+<meta name="description" content="yadallest.com — a generative painting that never stops moving.">
 <meta name="theme-color" content="#0d1a30">
 <link rel="icon" href="images/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
 
@@ -20,8 +20,29 @@
 <div class="vignette" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
+<nav class="site-nav site-nav--on-canvas" data-open="false" aria-label="Primary">
+  <a class="site-nav__mark" href="/">
+    yadallest <small>Studio</small>
+  </a>
+  <button class="site-nav__toggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="site-nav__links">
+    <li><a href="/" aria-current="page">Canvas</a></li>
+    <li><a href="effects.html">Atelier Notes</a></li>
+    <li><a href="play.html">Starcatcher</a></li>
+  </ul>
+</nav>
+
+<p class="landing-prompt">
+  <span>Move your cursor to disturb the paint</span>
+  <span aria-hidden="true">·</span>
+  <a href="effects.html">read the atelier notes</a>
+</p>
+
 <span class="signature">yadallest</span>
 
+<script type="module" src="js/nav.js"></script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
