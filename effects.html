@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier Notes - the tools behind the motion · yadallest</title>
+<meta name="description" content="A working catalog of the JavaScript libraries developers reach for to bring motion, depth, and interactivity to a page - with live demos, plate by plate.">
+<meta name="theme-color" content="#0d1a30">
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/effects.css">
+</head>
+<body>
+
+<nav class="site-nav" data-open="false" aria-label="Primary">
+  <a class="site-nav__mark" href="/">
+    yadallest <small>Studio</small>
+  </a>
+  <button class="site-nav__toggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="site-nav__links">
+    <li><a href="/">Canvas</a></li>
+    <li><a href="effects.html" aria-current="page">Atelier Notes</a></li>
+    <li><a href="play.html">Starcatcher</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section class="wrap hero">
+    <p class="eyebrow">Atelier notes · plates I–X</p>
+    <h1>The tools behind the <em>motion</em></h1>
+    <p class="lede">
+      The painting on the homepage is built from a few hundred lines of
+      canvas and a flow field - no library at all. Most interfaces don't
+      have that luxury of time, so a small set of JavaScript libraries
+      has grown up around the exact problem of putting things in motion
+      convincingly and quickly. This page is a working catalog of ten of
+      them, laid out like plates in an exhibition guide: what each one
+      is actually good at, what it costs you, and a live demo you can
+      run right here rather than take our word for.
+    </p>
+    <div class="hero__meta">
+      <span><strong>10</strong> plates</span>
+      <span><strong>Live</strong> demos, loaded on request</span>
+      <span><strong>0</strong> frameworks required to read this page</span>
+    </div>
+  </section>
+
+  <section class="wrap reasons" aria-labelledby="reasons-heading">
+    <p class="reasons__intro" id="reasons-heading">
+      Motion is not decoration bolted onto a finished design - used
+      well, it does real work. Before the catalog, four jobs it's
+      actually hired for:
+    </p>
+
+    <article class="reason">
+      <h3>It directs attention</h3>
+      <p>
+        A static page asks the eye to search. A well-timed transition
+        tells it exactly where to land next, which matters most in the
+        first second of a first visit.
+      </p>
+    </article>
+
+    <article class="reason">
+      <h3>It confirms cause and effect</h3>
+      <p>
+        When a click, drag, or scroll produces a visible, physically
+        plausible response, the interface feels like it's listening -
+        long before any content has loaded.
+      </p>
+    </article>
+
+    <article class="reason">
+      <h3>It carries information over time</h3>
+      <p>
+        A sequence - a loading state resolving, a chart drawing itself,
+        a timeline unfolding - is often easier to read as a short
+        animation than as a static diagram.
+      </p>
+    </article>
+
+    <article class="reason">
+      <h3>It sets a register</h3>
+      <p>
+        The same content can read as playful, clinical, or luxurious
+        depending entirely on how it moves. Restraint is a register
+        too, and often the right one.
+      </p>
+    </article>
+  </section>
+
+  <section class="plates" aria-label="Library catalog">
+
+    <!-- PLATE I - GSAP -->
+    <article class="plate">
+      <div class="plate__body">
+        <span class="plate__number">Plate I</span>
+        <h2 class="plate__title">GSAP</h2>
+        <p class="plate__tagline">the professional's timeline</p>
+        <p>
+          GSAP (the GreenSock Animation Platform) is the closest thing
+          the web has to an industry-standard animation engine. Its
+          core idea is the timeline: you describe a sequence of tweens
+          - property changes over time, with their own easing curves -
+          and GSAP handles the scheduling, so ten overlapping
+          animations stay perfectly in sync without you hand-rolling
+          the math.
+        </p>
+        <p>
+          It earns its reputation on two things: performance, because
+          it animates transforms and opacity in a way that stays off
+          the main thread's critical path, and control, because
+          timelines can be paused, reversed, scrubbed, and nested. The
+          trade-off is size and a small learning curve - it's overkill
+          for a single hover effect.
+        </p>
+        <ul class="plate__tags">
+          <li>Timelines</li>
+          <li>Scroll triggers</li>
+          <li>SVG morphing</li>
+        </ul>
+        <pre class="plate__code"><code><span class="tok-kw">const</span> tl = gsap.<span class="tok-fn">timeline</span>({ repeat: -1 });
+tl.<span class="tok-fn">to</span>(<span class="tok-str">".comet"</span>, { left: <span class="tok-str">"92%"</span>, duration: 1.6, ease: <span class="tok-str">"power2.inOut"</span> })
+  .<span class="tok-fn">to</span>(<span class="tok-str">".comet"</span>, { left: <span class="tok-str">"0%"</span>,  duration: 0,   <span class="tok-cm">// snap back</span>
+  }, <span class="tok-str">"+=0.4"</span>);</code></pre>
+      </div>
+      <div class="plate__stage">
+        <div class="demo-stage" data-demo="gsap">
+          <div class="demo-stage__label">
+            <span>demo · gsap.min.js</span>
+            <span class="demo-stage__dots"><span></span><span></span><span></span></span>
+          </div>
+          <div class="demo-stage__canvas" id="stage-gsap">
+            <div class="demo-stage__idle">
+              <p>A single comet, driven by one GSAP timeline.</p>
+              <button class="btn btn--solid demo-stage__run" data-run="gsap">Run demo</button>
+            </div>
+          </div>
+          <div class="demo-stage__footer">Loads GSAP 3 from a CDN on request, ~28KB gzipped.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- PLATE II - Anime.js -->
+    <article class="plate">
+      <div class="plate__stage">
+        <div class="demo-stage" data-demo="anime">
+          <div class="demo-stage__label">
+            <span>demo · anime.min.js</span>
+            <span class="demo-stage__dots"><span></span><span></span><span></span></span>
+          </div>
+          <div class="demo-stage__canvas" id="stage-anime">
+            <div class="demo-stage__idle">
+              <p>Six dots, one staggered wave.</p>
+              <button class="btn btn--solid demo-stage__run" data-run="anime">Run demo</button>
+            </div>
+          </div>
+          <div class="demo-stage__footer">Loads anime.js from a CDN on request, ~17KB gzipped.</div>
+        </div>
+      </div>
+      <div class="plate__body">
+        <span class="plate__number">Plate II</span>
+        <h2 class="plate__title">Anime.js</h2>
+        <p class="plate__tagline">small, expressive, self-contained</p>
+        <p>
+          Anime.js covers much of the same ground as GSAP - CSS
+          properties, SVG paths, transforms, even plain JS object
+          values - in a noticeably smaller package with a plain-object
+          API. Its signature feature is effortless staggering: hand it
+          a list of elements and a stagger delay, and it distributes
+          the timing across them automatically, which is what gives
+          "wave" and "cascade" effects their rhythm without manual
+          per-element math.
+        </p>
+        <p>
+          It's a good fit when a project wants expressive motion
+          without adopting a full animation platform, and it has no
+          dependencies of its own, so it drops into a static page as
+          easily as into a bundler.
+        </p>
+        <ul class="plate__tags">
+          <li>Staggering</li>
+          <li>SVG paths</li>
+          <li>Lightweight</li>
+        </ul>
+        <pre class="plate__code"><code>anime({
+  targets: <span class="tok-str">".dot"</span>,
+  translateY: [0, -18, 0],
+  delay: anime.<span class="tok-fn">stagger</span>(90),
+  easing: <span class="tok-str">"easeInOutSine"</span>,
+  loop: <span class="tok-kw">true</span>
+});</code></pre>
+      </div>
+    </article>
+
+    <!-- PLATE III - Velocity.js -->
+    <article class="plate">
+      <div class="plate__body">
+        <span class="plate__number">Plate III</span>
+        <h2 class="plate__title">Velocity.js</h2>
+        <p class="plate__tagline">jQuery's animate(), rebuilt for speed</p>
+        <p>
+          Velocity was written as a drop-in replacement for jQuery's
+          <code>.animate()</code>, keeping that familiar chainable
+          syntax but running on its own tick loop instead of jQuery's,
+          which made it dramatically faster on older browsers and
+          large batches of elements. It also added colour animation
+          and transform support that jQuery never had natively.
+        </p>
+        <p>
+          It's honest to place this one historically: most of its
+          performance advantage has been absorbed by modern browsers
+          and by the newer libraries above, so a new project today
+          would usually reach for GSAP or anime.js instead. It's worth
+          knowing because a lot of production code written between
+          roughly 2014 and 2019 still runs on it.
+        </p>
+        <ul class="plate__tags">
+          <li>jQuery-compatible</li>
+          <li>Colour tweening</li>
+          <li>Legacy-friendly</li>
+        </ul>
+        <pre class="plate__code"><code>Velocity(el, {
+  translateX: <span class="tok-str">"120px"</span>,
+  backgroundColor: <span class="tok-str">"#2E4B8F"</span>
+}, { duration: 600, easing: <span class="tok-str">"ease-out"</span> });</code></pre>
+      </div>
+      <div class="plate__stage">
+        <div class="demo-stage" data-demo="velocity">
+          <div class="demo-stage__label">
+            <span>demo · velocity.min.js</span>
+            <span class="demo-stage__dots"><span></span><span></span><span></span></span>
+          </div>
+          <div class="demo-stage__canvas" id="stage-velocity">
+            <div class="demo-stage__idle">
+              <p>One swatch, sliding and re-tinting.</p>
+              <button class="btn btn--solid demo-stage__run" data-run="velocity">Run demo</button>
+            </div>
+          </div>
+          <div class="demo-stage__footer">Loads velocity.js from a CDN on request, ~13KB gzipped.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- PLATE IV - ScrollMagic -->
+    <article class="plate">
+      <div class="plate__stage">
+        <div class="demo-stage" data-demo="scrollmagic">
+          <div class="demo-stage__label">
+            <span>demo · scrollmagic.js</span>
+            <span class="demo-stage__dots"><span></span><span></span><span></span></span>
+          </div>
+          <div class="demo-stage__canvas" id="stage-scrollmagic">
+            <div class="demo-stage__idle">
+              <p>A scroll well with its own scene &amp; trigger.</p>
+              <button class="btn btn--solid demo-stage__run" data-run="scrollmagic">Load demo</button>
+            </div>
+          </div>
+          <div class="demo-stage__footer">Scroll inside the well once loaded - the panel is pinned to a scene.</div>
+        </div>
+      </div>
+      <div class="plate__body">
+        <span class="plate__number">Plate IV</span>
+        <h2 class="plate__title">ScrollMagic</h2>
+        <p class="plate__tagline">scroll position as a timeline</p>
+        <p>
+          ScrollMagic treats how far someone has scrolled as an input
+          to animation, not just a side effect of it. You define a
+          "scene" - a trigger element and a duration - and ScrollMagic
+          fires callbacks (or drives a GSAP timeline directly) as the
+          scrollbar passes through that scene, optionally pinning
+          content in place while it plays.
+        </p>
+        <p>
+          It's the mechanism behind most scroll-hijacking storytelling
+          pages - sections that pin, animate, then release. Used with
+          restraint it can make a long page feel authored rather than
+          just long; used everywhere it starts to fight the browser's
+          own scrolling, which is why it's best reserved for a small
+          number of deliberate moments rather than the whole page.
+        </p>
+        <ul class="plate__tags">
+          <li>Scroll scenes</li>
+          <li>Pinning</li>
+          <li>GSAP integration</li>
+        </ul>
+        <pre class="plate__code"><code><span class="tok-kw">new</span> ScrollMagic.<span class="tok-fn">Controller</span>()
+  .<span class="tok-fn">addScene</span>(<span class="tok-kw">new</span> ScrollMagic.<span class="tok-fn">Scene</span>({
+    triggerElement: <span class="tok-str">"#panel"</span>,
+    duration: 200
+  }).<span class="tok-fn">setTween</span>(<span class="tok-str">"#panel"</span>, { opacity: 1, y: 0 }));</code></pre>
+      </div>
+    </article>
+
+    <!-- PLATE V - Skrollr -->
+    <article class="plate">
+      <div class="plate__body">
+        <span class="plate__number">Plate V</span>
+        <h2 class="plate__title">Skrollr</h2>
+        <p class="plate__tagline">parallax, declared in markup</p>
+        <p>
+          Skrollr's idea was to let scroll-linked motion live in HTML
+          data attributes: <code>data-0</code> and <code>data-500</code>
+          describe an element's style at two scroll positions, and the
+          library interpolates everything in between, no JavaScript
+          required beyond including the file. That declarative
+          approach made layered parallax scenes - sky drifting slower
+          than clouds, clouds slower than foreground - genuinely quick
+          to build.
+        </p>
+        <p>
+          It's an older library, unmaintained for some years now, and
+          it assumes it owns the whole document's scroll, which makes
+          it awkward to drop into a component-based app. Its underlying
+          idea - depth conveyed through differential scroll speed - is
+          still exactly how most modern parallax is built, usually with
+          <code>transform</code> and a scroll listener instead.
+        </p>
+        <ul class="plate__tags">
+          <li>Declarative</li>
+          <li>Parallax layers</li>
+          <li>No dependencies</li>
+        </ul>
+        <pre class="plate__code"><code>&lt;div data-0=<span class="tok-str">"transform:translateY(0px)"</span>
+     data-500=<span class="tok-str">"transform:translateY(-80px)"</span>&gt;
+  <span class="tok-cm">&lt;!-- drifts up slower than the scroll itself --&gt;</span>
+&lt;/div&gt;</code></pre>
+      </div>
+      <div class="plate__stage">
+        <div class="demo-stage" data-demo="parallax">
+          <div class="demo-stage__label">
+            <span>demo · scroll-linked depth</span>
+            <span class="demo-stage__dots"><span></span><span></span><span></span></span>
+          </div>
+          <div class="demo-stage__canvas" id="stage-parallax">
+            <div class="demo-stage__idle">
+              <p>Three depth layers, moving at different scroll speeds - the same technique skrollr's data attributes encode.</p>
+              <button class="btn btn--solid demo-stage__run" data-run="parallax">Run demo</button>
+            </div>
+          </div>
+          <div class="demo-stage__footer">Runs on scroll, no external library - this technique doesn't need one.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- PLATE VI - Wow.js -->
+    <article class="plate">
+      <div class="plate__stage">
+        <div class="demo-stage" data-demo="wow">
+          <div class="demo-stage__label">
+            <span>demo · wow.js + animate.css</span>
+            <span class="demo-stage__dots"><span></span><span></span><span></span></span>
+          </div>
+          <div class="demo-stage__canvas" id="stage-wow">
+            <div class="demo-stage__idle">
+              <p>A grid that reveals itself as it enters view.</p>
+              <button class="btn btn--solid demo-stage__run" data-run="wow">Run demo</button>
+            </div>
+          </div>
+          <div class="demo-stage__footer">Loads wow.js and animate.css from a CDN on request.</div>
+        </div>
+      </div>
+      <div class="plate__body">
+        <span class="plate__number">Plate VI</span>
+        <h2 class="plate__title">WOW.js</h2>
+        <p class="plate__tagline">reveal-on-scroll, with almost no code</p>
+        <p>
+          WOW.js does one job: it watches the viewport, and when an
+          element carrying a <code>wow</code> class scrolls into view,
+          it adds an animate.css class to it - a fade, a slide, a
+          zoom - and lets CSS handle the rest. There's no timeline API
+          and nothing to configure beyond a few global options.
+        </p>
+        <p>
+          That narrowness is the appeal. For a marketing page that
+          just needs sections to feel like they're arriving rather
+          than sitting there, WOW.js plus a stock animate.css preset
+          gets there in minutes, at the cost of variety - every reveal
+          on the page tends to look the same unless you hand-write
+          your own animate.css classes.
+        </p>
+        <ul class="plate__tags">
+          <li>Reveal on scroll</li>
+          <li>Zero configuration</li>
+          <li>Pairs with animate.css</li>
+        </ul>
+        <pre class="plate__code"><code>&lt;div <span class="tok-kw">class</span>=<span class="tok-str">"wow fadeInUp"</span> data-wow-delay=<span class="tok-str">"0.2s"</span>&gt;
+  ...
+&lt;/div&gt;
+<span class="tok-kw">new</span> WOW().<span class="tok-fn">init</span>();</code></pre>
+      </div>
+    </article>
+
+    <!-- PLATE VII - Masonry -->
+    <article class="plate">
+      <div class="plate__body">
+        <span class="plate__number">Plate VII</span>
+        <h2 class="plate__title">Masonry</h2>
+        <p class="plate__tagline">the grid that fills its own gaps</p>
+        <p>
+          Masonry isn't an animation library at all - it's a layout
+          engine, included here because it's so often reached for
+          alongside the others when a "wall" of unevenly sized cards or
+          images needs to pack tightly instead of leaving ragged gaps,
+          the way CSS Grid and Flexbox do when items vary in height.
+          It measures each item and places the next one in whichever
+          column has the most room.
+        </p>
+        <p>
+          Modern CSS (<code>columns</code>, or grid with
+          <code>grid-template-rows: masonry</code> where supported) has
+          closed part of the gap, but Masonry still wins when the
+          layout needs to react at runtime - items added, removed, or
+          resized after the page has loaded, filtered image galleries
+          being the classic case.
+        </p>
+        <ul class="plate__tags">
+          <li>Cascading grid</li>
+          <li>Runtime re-layout</li>
+          <li>Image galleries</li>
+        </ul>
+        <pre class="plate__code"><code><span class="tok-kw">const</span> grid = <span class="tok-kw">new</span> Masonry(<span class="tok-str">"#grid"</span>, {
+  itemSelector: <span class="tok-str">".item"</span>,
+  columnWidth: <span class="tok-str">".item"</span>,
+  gutter: 8
+});
+grid.<span class="tok-fn">reloadItems</span>(); grid.<span class="tok-fn">layout</span>();</code></pre>
+      </div>
+      <div class="plate__stage">
+        <div class="demo-stage" data-demo="masonry">
+          <div class="demo-stage__label">
+            <span>demo · masonry-layout</span>
+            <span class="demo-stage__dots"><span></span><span></span><span></span></span>
+          </div>
+          <div class="demo-stage__canvas" id="stage-masonry">
+            <div class="demo-stage__idle">
+              <p>Nine tiles, real Masonry, reshuffled on click.</p>
+              <button class="btn btn--solid demo-stage__run" data-run="masonry">Run demo</button>
+            </div>
+          </div>
+          <div class="demo-stage__footer">Loads masonry-layout from a CDN on request. Click the grid to reshuffle.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- PLATE VIII - Pixi.js -->
+    <article class="plate">
+      <div class="plate__stage">
+        <div class="demo-stage" data-demo="pixi">
+          <div class="demo-stage__label">
+            <span>demo · pixi.min.js</span>
+            <span class="demo-stage__dots"><span></span><span></span><span></span></span>
+          </div>
+          <div class="demo-stage__canvas" id="stage-pixi">
+            <div class="demo-stage__idle">
+              <p>A small field of WebGL sprites, drifting and drag-able.</p>
+              <button class="btn btn--solid demo-stage__run" data-run="pixi">Load demo</button>
+            </div>
+          </div>
+          <div class="demo-stage__footer">Loads Pixi.js from a CDN on request, ~90KB gzipped.</div>
+        </div>
+      </div>
+      <div class="plate__body">
+        <span class="plate__number">Plate VIII</span>
+        <h2 class="plate__title">Pixi.js</h2>
+        <p class="plate__tagline">2D, but rendered on the GPU</p>
+        <p>
+          Pixi renders 2D scenes through WebGL (falling back to canvas
+          when it must), which means it can push far more sprites,
+          particles, and filters around the screen than the 2D canvas
+          API can on its own, while keeping a comparatively simple
+          scene-graph API - add sprites to containers, set their
+          position and rotation, let Pixi batch the draw calls.
+        </p>
+        <p>
+          It's the usual choice for browser games, particle-heavy
+          hero sections, and interactive data toys that need hundreds
+          or thousands of moving objects at 60fps - the kind of load
+          that would visibly drop frames on a plain canvas or SVG
+          approach.
+        </p>
+        <ul class="plate__tags">
+          <li>WebGL renderer</li>
+          <li>Sprites &amp; filters</li>
+          <li>Games &amp; particles</li>
+        </ul>
+        <pre class="plate__code"><code><span class="tok-kw">const</span> app = <span class="tok-kw">new</span> PIXI.<span class="tok-fn">Application</span>();
+<span class="tok-kw">await</span> app.<span class="tok-fn">init</span>({ background: <span class="tok-str">"#101f3a"</span>, resizeTo: el });
+el.<span class="tok-fn">appendChild</span>(app.canvas);</code></pre>
+      </div>
+    </article>
+
+    <!-- PLATE IX - Three.js -->
+    <article class="plate">
+      <div class="plate__body">
+        <span class="plate__number">Plate IX</span>
+        <h2 class="plate__title">Three.js</h2>
+        <p class="plate__tagline">a scene, a camera, a light</p>
+        <p>
+          Three.js is a full WebGL scene graph: geometries, materials,
+          lights, cameras, and a renderer, wired together with enough
+          sensible defaults that a rotating, lit 3D object takes about
+          fifteen lines instead of the several hundred raw WebGL would
+          need. Everything below that - shaders, buffers, matrices -
+          is still there if a project needs to reach for it.
+        </p>
+        <p>
+          It's the right layer for anything that's genuinely
+          three-dimensional: product configurators, data
+          visualizations that use depth as a real dimension, and any
+          hero scene where an object needs to be lit and orbited rather
+          than merely animated in 2D. The cost is conceptual - a camera,
+          a render loop, and a coordinate system to reason about, even
+          for something simple.
+        </p>
+        <ul class="plate__tags">
+          <li>WebGL scene graph</li>
+          <li>Cameras &amp; lighting</li>
+          <li>3D &amp; product views</li>
+        </ul>
+        <pre class="plate__code"><code><span class="tok-kw">const</span> scene = <span class="tok-kw">new</span> THREE.<span class="tok-fn">Scene</span>();
+<span class="tok-kw">const</span> mesh = <span class="tok-kw">new</span> THREE.<span class="tok-fn">Mesh</span>(geometry, material);
+scene.<span class="tok-fn">add</span>(mesh);
+<span class="tok-kw">function</span> <span class="tok-fn">tick</span>() { mesh.rotation.y += 0.01; renderer.<span class="tok-fn">render</span>(scene, camera); }</code></pre>
+      </div>
+      <div class="plate__stage">
+        <div class="demo-stage" data-demo="three">
+          <div class="demo-stage__label">
+            <span>demo · three.min.js</span>
+            <span class="demo-stage__dots"><span></span><span></span><span></span></span>
+          </div>
+          <div class="demo-stage__canvas" id="stage-three">
+            <div class="demo-stage__idle">
+              <p>A lit, rotating wireframe form.</p>
+              <button class="btn btn--solid demo-stage__run" data-run="three">Load demo</button>
+            </div>
+          </div>
+          <div class="demo-stage__footer">Loads three.js from a CDN on request, ~150KB gzipped.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- PLATE X - A-Frame -->
+    <article class="plate">
+      <div class="plate__stage">
+        <div class="demo-stage" data-demo="aframe">
+          <div class="demo-stage__label">
+            <span>demo · aframe.min.js</span>
+            <span class="demo-stage__dots"><span></span><span></span><span></span></span>
+          </div>
+          <div class="demo-stage__canvas" id="stage-aframe">
+            <div class="demo-stage__idle">
+              <p>A tiny VR-ready scene, declared in HTML tags.</p>
+              <button class="btn btn--solid demo-stage__run" data-run="aframe">Load demo</button>
+            </div>
+          </div>
+          <div class="demo-stage__footer">Loaded in an isolated frame; drag to orbit, or view on a headset.</div>
+        </div>
+      </div>
+      <div class="plate__body">
+        <span class="plate__number">Plate X</span>
+        <h2 class="plate__title">A-Frame</h2>
+        <p class="plate__tagline">WebXR, written like HTML</p>
+        <p>
+          A-Frame is built on top of Three.js but hides the scene-graph
+          plumbing behind custom HTML elements - <code>&lt;a-scene&gt;</code>,
+          <code>&lt;a-box&gt;</code>, <code>&lt;a-sky&gt;</code> - so a
+          basic VR or AR scene reads like ordinary markup. It wires up
+          the WebXR device APIs, camera controls, and gaze/controller
+          input automatically, which is normally the most tedious part
+          of getting a 3D scene onto a headset.
+        </p>
+        <p>
+          It's aimed squarely at immersive experiences - museum walk-
+          throughs, product showrooms, training simulations - rather
+          than at ordinary 2D interfaces, and it's the most specialized
+          tool in this catalog: reach for it when the actual goal is a
+          headset or phone-AR experience, not just "3D on a page,"
+          which is Three.js's territory.
+        </p>
+        <ul class="plate__tags">
+          <li>WebXR</li>
+          <li>Declarative scenes</li>
+          <li>VR / AR</li>
+        </ul>
+        <pre class="plate__code"><code>&lt;a-scene&gt;
+  &lt;a-box position=<span class="tok-str">"0 1 -3"</span> rotation=<span class="tok-str">"0 45 0"</span> color=<span class="tok-str">"#F4C430"</span>&gt;&lt;/a-box&gt;
+  &lt;a-sky color=<span class="tok-str">"#1B2A4A"</span>&gt;&lt;/a-sky&gt;
+&lt;/a-scene&gt;</code></pre>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="wrap closing">
+    <div>
+      <h2>Choosing a pigment</h2>
+      <p>
+        None of these libraries compete on a single axis, so "the best
+        one" depends entirely on what the page is actually trying to
+        do. A rough way to sort the ten above: reach for a general
+        tweening engine (GSAP, Anime.js) when you're animating
+        properties you already control; reach for a scroll-coupled tool
+        (ScrollMagic, Skrollr, WOW.js) when the animation's timing
+        should follow the reader rather than a clock; reach for a
+        rendering engine (Pixi.js, Three.js, A-Frame) when the content
+        itself - particles, 3D geometry, a VR scene - can't be
+        expressed as a DOM element in the first place; and reach for
+        Masonry when the problem isn't motion at all, just an
+        unevenly-sized grid that needs to pack itself.
+      </p>
+      <p>
+        The homepage of this site takes a fourth path entirely: a
+        single canvas, a hand-rolled flow field, and no dependency at
+        all, because the "content" there - an endless, never-repeating
+        painting - was simple enough in scope that a library would have
+        added more weight than it saved in time.
+      </p>
+    </div>
+    <div class="decision-table" role="table" aria-label="Quick reference by use case">
+      <div class="decision-table__row" role="row">
+        <div role="columnheader">Need</div>
+        <div role="columnheader">Reach for</div>
+      </div>
+      <div class="decision-table__row" role="row">
+        <div role="cell">Sequenced UI animation</div>
+        <div role="cell">GSAP or Anime.js</div>
+      </div>
+      <div class="decision-table__row" role="row">
+        <div role="cell">Legacy jQuery codebase</div>
+        <div role="cell">Velocity.js</div>
+      </div>
+      <div class="decision-table__row" role="row">
+        <div role="cell">Scroll-driven storytelling</div>
+        <div role="cell">ScrollMagic</div>
+      </div>
+      <div class="decision-table__row" role="row">
+        <div role="cell">Simple parallax</div>
+        <div role="cell">Skrollr, or a scroll listener</div>
+      </div>
+      <div class="decision-table__row" role="row">
+        <div role="cell">Reveal-on-scroll, fast</div>
+        <div role="cell">WOW.js + animate.css</div>
+      </div>
+      <div class="decision-table__row" role="row">
+        <div role="cell">Uneven card grid</div>
+        <div role="cell">Masonry</div>
+      </div>
+      <div class="decision-table__row" role="row">
+        <div role="cell">2D game or particle field</div>
+        <div role="cell">Pixi.js</div>
+      </div>
+      <div class="decision-table__row" role="row">
+        <div role="cell">3D object or scene</div>
+        <div role="cell">Three.js</div>
+      </div>
+      <div class="decision-table__row" role="row">
+        <div role="cell">VR / AR experience</div>
+        <div role="cell">A-Frame</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span class="site-footer__mark">yadallest</span>
+  <span>Atelier notes, plate I of a small studio site. Demos load only when you ask them to.</span>
+  <a href="play.html">Play Starcatcher →</a>
+</footer>
+
+<script type="module" src="js/nav.js"></script>
+<script type="module" src="js/effects-demos.js"></script>
+</body>
+</html>
