@@ -56,8 +56,8 @@ export class PaintEngine {
       this.anchors.push({
         x: Math.random() * this.width,
         y: Math.random() * this.height * 0.75,
-        strength: 55 + Math.random() * 55,
-        radius: 90 + Math.random() * 120,
+        strength: 85 + Math.random() * 70,
+        radius: 100 + Math.random() * 130,
         phase: Math.random() * Math.PI * 2,
         sign: Math.random() < 0.5 ? 1 : -1
       });
@@ -91,12 +91,12 @@ export class PaintEngine {
 
   step(dt) {
     this.time += dt;
-    const t = this.time * 0.00012;
+    const t = this.time * 0.00022;
     const ctx = this.accCtx;
 
     // slow fade toward the base sky tone, keeps the painting alive
     // indefinitely without ever washing out to white or black
-    ctx.fillStyle = "rgba(13,26,48,0.010)";
+    ctx.fillStyle = "rgba(13,26,48,0.005)";
     ctx.fillRect(0, 0, this.width, this.height);
 
     for (const a of this.anchors) {
@@ -106,15 +106,19 @@ export class PaintEngine {
     for (const p of this.particles) {
       const nx = p.x * 0.0025 + Math.cos(t) * 2;
       const ny = p.y * 0.0025 + Math.sin(t) * 2;
-      const eps = 0.006;
+      const eps = 0.001;
 
       const n1 = this.noise(nx, ny + eps);
       const n2 = this.noise(nx, ny - eps);
       const n3 = this.noise(nx + eps, ny);
       const n4 = this.noise(nx - eps, ny);
 
-      let fx = (n1 - n2) * 40;
-      let fy = -(n3 - n4) * 40;
+      const dNdY = (n1 - n2) / (2 * eps);
+      const dNdX = (n3 - n4) / (2 * eps);
+
+      const FLOW_STRENGTH = 2.4;
+      let fx = dNdY * FLOW_STRENGTH;
+      let fy = -dNdX * FLOW_STRENGTH;
 
       for (const a of this.anchors) {
         const dx = p.x - a.x, dy = p.y - a.y;
