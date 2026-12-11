@@ -1,0 +1,50 @@
+/* gallery.css: floor plan, constellation hero, radar, pagers. Loads after base.css and lab.css. */
+
+.hero-canvas { position: relative; overflow: hidden; border-bottom: 1px solid var(--hairline); }
+.hero-canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-canvas .page { position: relative; padding-bottom: 3.5rem; pointer-events: none; }
+.hero-canvas .page a, .hero-canvas .page button { pointer-events: auto; }
+
+/* ---- floor plan ---- */
+.plan { margin-top: 2rem; border: 1px solid var(--hairline-strong); border-radius: var(--radius-md); background: var(--surface-1); padding: 1rem; }
+.plan svg { width: 100%; height: auto; }
+.plan .wall { fill: none; stroke: var(--hairline); }
+.plan .hall { fill: rgba(242, 233, 216, 0.03); stroke: none; }
+.plan .hall-line { stroke: var(--hairline-strong); stroke-dasharray: 6 8; }
+.plan .door { stroke: var(--surface-1); stroke-width: 6; }
+.room rect { fill: var(--surface-2); stroke: var(--hairline-strong); stroke-width: 1.5; transition: fill var(--dur-mid) var(--ease-out), stroke var(--dur-fast); }
+.room text { fill: var(--ink-secondary); font-family: var(--font-display); font-size: 22px; pointer-events: none; }
+.room .sub { font-family: var(--font-mono); font-size: 11px; fill: var(--ink-muted); }
+.room:hover rect, .room:focus-visible rect { fill: var(--surface-raised); stroke: var(--accent); }
+.room:hover text, .room:focus-visible text { fill: var(--ink-primary); }
+.room:focus-visible { outline: none; }
+.walker { fill: var(--accent); animation: walk 14s linear infinite alternate; filter: drop-shadow(0 0 6px rgba(244, 196, 48, 0.7)); }
+@keyframes walk { from { transform: translateX(0); } to { transform: translateX(720px); } }
+
+.room-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.7rem; margin-top: 1.4rem; }
+.room-list .btn { justify-content: space-between; }
+
+/* ---- project cards ---- */
+.tile { display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid var(--hairline); border-radius: var(--radius-md); background: var(--surface-1); padding: 1.4rem; transition: border-color var(--dur-fast), transform var(--dur-fast) var(--ease-out); }
+.tile:hover { border-color: var(--accent); transform: translateY(-2px); }
+.tile h3 { margin: 0; }
+.tile p { font-size: 0.92rem; }
+.tile .more { margin-top: auto; padding-top: 0.6rem; color: var(--accent); font-size: 0.86rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; margin: 1.6rem 0; }
+.facts div { border-left: 2px solid var(--accent-warm); padding-left: 0.9rem; }
+.facts dt { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); }
+.facts dd { color: var(--ink-primary); font-size: 0.95rem; }
+
+.pager { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--hairline); }
+
+/* ---- radar ---- */
+.radar { width: min(20rem, 70vw); height: auto; margin: 1.5rem 0; }
+.radar circle { fill: none; stroke: var(--hairline-strong); }
+.radar .ping { fill: var(--accent); }
+.radar .sweep { stroke: var(--accent); stroke-width: 2; transform-box: view-box; transform-origin: 100px 100px; animation: sweep 5s linear infinite; }
+.radar .trail { fill: rgba(244, 196, 48, 0.12); transform-box: view-box; transform-origin: 100px 100px; animation: sweep 5s linear infinite; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.copied { color: var(--pigment-viridian); font-size: 0.85rem; margin-left: 0.6rem; }
