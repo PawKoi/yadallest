@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Floor plan | yadallest</title>
+<meta name="description" content="A clickable map of every page on yadallest.com.">
+<meta name="theme-color" content="#0d1a30">
+<link rel="icon" href="/images/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/lab.css">
+<link rel="stylesheet" href="/css/gallery.css">
+</head>
+<body>
+<nav class="site-nav" data-open="false" aria-label="Primary">
+  <a class="site-nav__mark" href="/">yadallest <small>Studio</small></a>
+  <button class="site-nav__toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="site-nav__links">
+    <li><a href="/">Canvas</a></li>
+    <li><a href="/gallery.html" aria-current="page">Floor plan</a></li>
+    <li><a href="/projects/">Projects</a></li>
+    <li><a href="/lab/">Lab</a></li>
+    <li><a href="/writing/">Writing</a></li>
+    <li><a href="/about.html">About</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+</nav>
+<main class="page">
+  <header class="page__head">
+    <p class="kicker">Floor plan</p>
+    <h1>Every room in the studio, on one map</h1>
+    <p class="lede">Pick a room to walk in. The yellow dot is only patrolling the corridor.</p>
+  </header>
+  <div class="plan">
+    <svg viewBox="0 0 800 480" role="group" aria-label="Floor plan of the site">
+      <rect class="wall" x="8" y="8" width="784" height="464" rx="10"/>
+      <rect class="hall" x="8" y="210" width="784" height="60"/>
+      <line class="hall-line" x1="20" y1="240" x2="780" y2="240"/>
+      <line class="door" x1="126" y1="200" x2="154" y2="200"/><line class="door" x1="396" y1="200" x2="424" y2="200"/><line class="door" x1="656" y1="200" x2="684" y2="200"/><line class="door" x1="76" y1="280" x2="104" y2="280"/><line class="door" x1="246" y1="280" x2="274" y2="280"/><line class="door" x1="411" y1="280" x2="439" y2="280"/><line class="door" x1="556" y1="280" x2="584" y2="280"/><line class="door" x1="701" y1="280" x2="729" y2="280"/>
+      
+      <a class="room" href="/" aria-label="Canvas: the painting">
+        <rect x="20" y="20" width="240" height="180" rx="6"/>
+        <text x="36" y="110">Canvas</text>
+        <text class="sub" x="36" y="132">the painting</text>
+      </a>
+      <a class="room" href="/lab/" aria-label="Lab: security tools">
+        <rect x="280" y="20" width="260" height="180" rx="6"/>
+        <text x="296" y="110">Lab</text>
+        <text class="sub" x="296" y="132">security tools</text>
+      </a>
+      <a class="room" href="/projects/" aria-label="Projects: case studies">
+        <rect x="560" y="20" width="220" height="180" rx="6"/>
+        <text x="576" y="110">Projects</text>
+        <text class="sub" x="576" y="132">case studies</text>
+      </a>
+      <a class="room" href="/play.html" aria-label="Starcatcher: a small game">
+        <rect x="20" y="280" width="140" height="180" rx="6"/>
+        <text x="36" y="370">Starcatcher</text>
+        <text class="sub" x="36" y="392">a small game</text>
+      </a>
+      <a class="room" href="/effects.html" aria-label="Atelier Notes: motion libraries">
+        <rect x="175" y="280" width="170" height="180" rx="6"/>
+        <text x="191" y="370">Atelier Notes</text>
+        <text class="sub" x="191" y="392">motion libraries</text>
+      </a>
+      <a class="room" href="/about.html" aria-label="About: who built this">
+        <rect x="360" y="280" width="130" height="180" rx="6"/>
+        <text x="376" y="370">About</text>
+        <text class="sub" x="376" y="392">who built this</text>
+      </a>
+      <a class="room" href="/writing/" aria-label="Writing: articles">
+        <rect x="505" y="280" width="130" height="180" rx="6"/>
+        <text x="521" y="370">Writing</text>
+        <text class="sub" x="521" y="392">articles</text>
+      </a>
+      <a class="room" href="/contact.html" aria-label="Contact: get in touch">
+        <rect x="650" y="280" width="130" height="180" rx="6"/>
+        <text x="666" y="370">Contact</text>
+        <text class="sub" x="666" y="392">get in touch</text>
+      </a>
+      <circle class="walker" cx="30" cy="240" r="5"/>
+    </svg>
+  </div>
+  <h2>Or use the list</h2>
+  <div class="room-list">
+    <a class="btn" href="/">Canvas<span aria-hidden="true">›</span></a>
+    <a class="btn" href="/lab/">Lab<span aria-hidden="true">›</span></a>
+    <a class="btn" href="/projects/">Projects<span aria-hidden="true">›</span></a>
+    <a class="btn" href="/play.html">Starcatcher<span aria-hidden="true">›</span></a>
+    <a class="btn" href="/effects.html">Atelier Notes<span aria-hidden="true">›</span></a>
+    <a class="btn" href="/about.html">About<span aria-hidden="true">›</span></a>
+    <a class="btn" href="/writing/">Writing<span aria-hidden="true">›</span></a>
+    <a class="btn" href="/contact.html">Contact<span aria-hidden="true">›</span></a>
+  </div>
+</main>
+<footer class="site-footer">
+  <span class="site-footer__mark">yadallest</span>
+  <span>Built by Pawan Koirala. <a href="/gallery.html">Floor plan</a> · <a href="/play.html">Starcatcher</a> · <a href="/effects.html">Atelier Notes</a></span>
+</footer>
+<script type="module" src="/js/nav.js"></script>
+</body>
+</html>
