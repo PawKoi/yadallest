@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab | yadallest</title>
+<meta name="description" content="Four small security tools that run in your browser: password breach check, JWT decoder, hash generator and a website security header grader.">
+<meta name="theme-color" content="#0d1a30">
+<link rel="icon" href="/images/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/lab.css">
+</head>
+<body>
+<nav class="site-nav" data-open="false" aria-label="Primary">
+  <a class="site-nav__mark" href="/">yadallest <small>Studio</small></a>
+  <button class="site-nav__toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="site-nav__links">
+    <li><a href="/">Canvas</a></li>
+    <li><a href="/gallery.html">Floor plan</a></li>
+    <li><a href="/projects/">Projects</a></li>
+    <li><a href="/lab/" aria-current="page">Lab</a></li>
+    <li><a href="/writing/">Writing</a></li>
+    <li><a href="/about.html">About</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<main class="page">
+  <header class="page__head">
+    <p class="kicker">Lab</p>
+    <h1>Security tools that keep your data on your device</h1>
+    <p class="lede">
+      Check a password against known breaches, read a JWT, hash text or a file,
+      and grade pasted response headers. Everything runs in your browser.
+    </p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Lab tools">
+    <button role="tab" id="tab-password" aria-controls="panel" data-tool="password">Password check</button>
+    <button role="tab" id="tab-jwt" aria-controls="panel" data-tool="jwt">JWT decoder</button>
+    <button role="tab" id="tab-hash" aria-controls="panel" data-tool="hash">Hash generator</button>
+    <button role="tab" id="tab-headers" aria-controls="panel" data-tool="headers">Header grader</button>
+  </div>
+
+  <section id="panel" class="panel" role="tabpanel" aria-live="polite">
+    <noscript>The lab needs JavaScript to run.</noscript>
+  </section>
+
+  <section class="notes">
+    <h2>How it handles your data</h2>
+    <p><strong>Password check:</strong> the password is hashed with SHA-1 in your browser. Only the first five characters of the hash go to the Have I Been Pwned range API, which returns every matching suffix. The match happens on your device.</p>
+    <p><strong>JWT decoder and hash generator:</strong> nothing is sent anywhere.</p>
+    <p><strong>Header grader:</strong> you paste headers and they are graded locally. Nothing is sent.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span class="site-footer__mark">yadallest</span>
+  <span>Built by Pawan Koirala. Found a problem? See <a href="/.well-known/security.txt">security.txt</a>.</span>
+</footer>
+
+<script type="module" src="/js/nav.js"></script>
+<script type="module" src="/js/lab/main.js"></script>
+</body>
+</html>
