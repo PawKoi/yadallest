@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AnimeHub | yadallest</title>
+<meta name="description" content="A web app for browsing and tracking anime, built with React, Node.js and MongoDB.">
+<meta name="theme-color" content="#0d1a30">
+<link rel="icon" href="/images/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/lab.css">
+<link rel="stylesheet" href="/css/gallery.css">
+</head>
+<body>
+<nav class="site-nav" data-open="false" aria-label="Primary">
+  <a class="site-nav__mark" href="/">yadallest <small>Studio</small></a>
+  <button class="site-nav__toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="site-nav__links">
+    <li><a href="/">Canvas</a></li>
+    <li><a href="/gallery.html">Floor plan</a></li>
+    <li><a href="/projects/" aria-current="page">Projects</a></li>
+    <li><a href="/lab/">Lab</a></li>
+    <li><a href="/writing/">Writing</a></li>
+    <li><a href="/about.html">About</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+</nav>
+<header class="hero-canvas">
+  <canvas data-constellation aria-hidden="true"></canvas>
+  <div class="page page__head">
+    <p class="kicker">Full-stack web app</p>
+    <h1>AnimeHub</h1>
+    <p class="lede">A web app for browsing and tracking anime, built with React, Node.js and MongoDB.</p>
+  </div>
+</header>
+<main class="page">
+  <dl class="facts"><div><dt>Type</dt><dd>Web application</dd></div><div><dt>Stack</dt><dd>React, Node.js, MongoDB</dd></div><div><dt>Status</dt><dd>Personal project</dd></div></dl>
+  <h2>What it does</h2><p>AnimeHub is a full-stack web app built on React, a Node.js API and a MongoDB database.</p><h2>What it taught me</h2><p>Building the whole stack myself is why I now look for security problems in how the pieces connect.</p><h2>What I would add next</h2><p>Rate limiting, stricter input validation and an audit of the auth flow.</p>
+  <nav class="pager" aria-label="Project navigation">
+    <a class="btn" href="/projects/autopwn.html">‹ AutoPwn</a>
+    <a class="btn" href="/projects/">All projects</a>
+    <a class="btn btn--solid" href="/projects/yadallest.html">yadallest.com ›</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <span class="site-footer__mark">yadallest</span>
+  <span>Built by Pawan Koirala. <a href="/gallery.html">Floor plan</a> · <a href="/play.html">Starcatcher</a> · <a href="/effects.html">Atelier Notes</a></span>
+</footer>
+<script type="module" src="/js/nav.js"></script>
+<script type="module" src="/js/graphics/constellation.js"></script>
+</body>
+</html>
