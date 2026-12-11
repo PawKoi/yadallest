@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects | yadallest</title>
+<meta name="description" content="Case studies for AutoPwn, AnimeHub and yadallest.com.">
+<meta name="theme-color" content="#0d1a30">
+<link rel="icon" href="/images/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/lab.css">
+<link rel="stylesheet" href="/css/gallery.css">
+</head>
+<body>
+<nav class="site-nav" data-open="false" aria-label="Primary">
+  <a class="site-nav__mark" href="/">yadallest <small>Studio</small></a>
+  <button class="site-nav__toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="site-nav__links">
+    <li><a href="/">Canvas</a></li>
+    <li><a href="/gallery.html">Floor plan</a></li>
+    <li><a href="/projects/" aria-current="page">Projects</a></li>
+    <li><a href="/lab/">Lab</a></li>
+    <li><a href="/writing/">Writing</a></li>
+    <li><a href="/about.html">About</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+</nav>
+<header class="hero-canvas">
+  <canvas data-constellation aria-hidden="true"></canvas>
+  <div class="page page__head">
+    <p class="kicker">Projects</p>
+    <h1>Things I have built, and what each one taught me</h1>
+    <p class="lede">Each project has its own page with the goal, the stack and what comes next.</p>
+    <p class="actions"><a class="btn btn--solid" href="/projects/autopwn.html">Start with AutoPwn</a><a class="btn" href="/gallery.html">Back to floor plan</a></p>
+  </div>
+</header>
+<main class="page">
+  <div class="grid">
+    <a class="tile" href="/projects/autopwn.html">
+      <h3>AutoPwn</h3>
+      <p>A framework that automates the repeatable parts of a penetration test.</p>
+      <span class="more">Read the case study ›</span>
+    </a>
+    <a class="tile" href="/projects/animehub.html">
+      <h3>AnimeHub</h3>
+      <p>A web app for browsing and tracking anime, built with React, Node.js and MongoDB.</p>
+      <span class="more">Read the case study ›</span>
+    </a>
+    <a class="tile" href="/projects/yadallest.html">
+      <h3>yadallest.com</h3>
+      <p>A generative painting, a game, a motion catalog and a set of security tools, on Cloudflare Workers.</p>
+      <span class="more">Read the case study ›</span>
+    </a>
+    <a class="tile" href="/lab/">
+      <h3>Lab tools</h3>
+      <p>Four security tools that run in your browser. Try them instead of reading about them.</p>
+      <span class="more">Open the lab ›</span>
+    </a>
+  </div>
+</main>
+<footer class="site-footer">
+  <span class="site-footer__mark">yadallest</span>
+  <span>Built by Pawan Koirala. <a href="/gallery.html">Floor plan</a> · <a href="/play.html">Starcatcher</a> · <a href="/effects.html">Atelier Notes</a></span>
+</footer>
+<script type="module" src="/js/nav.js"></script>
+<script type="module" src="/js/graphics/constellation.js"></script>
+</body>
+</html>
